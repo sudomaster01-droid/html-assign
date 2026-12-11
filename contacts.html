@@ -6,16 +6,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacts - Moses Madiba</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <nav>
+    <nav class="site-nav" aria-label="Top navigation">
         <a href="index.html">Home</a>
         <a href="experience.html">Personal Experience</a>
-        <a href="contacts.html">Contacts</a>
+        <a href="contacts.html" aria-current="page">Contacts</a>
         <a href="hobbies.html">Hobbies</a>
     </nav>
+
+    <div class="name-marquee" role="img" aria-label="Moses Madiba">
+        <div class="name-track">
+            <div class="name-copy" aria-hidden="true">
+                <span>Moses Madiba</span><span>Moses Madiba</span><span>Moses Madiba</span><span>Moses Madiba</span>
+            </div>
+            <div class="name-copy" aria-hidden="true">
+                <span>Moses Madiba</span><span>Moses Madiba</span><span>Moses Madiba</span><span>Moses Madiba</span>
+            </div>
+        </div>
+    </div>
 
     <div class="container">
 
@@ -52,12 +64,55 @@
             Feel free to contact me through email or phone.
         </p>
 
-        <a class="email-button"
-           href="mailto:mosesmadiba32@gmail.com?subject=Hello%20Moses">
-            Email me
-        </a>
+        <div class="contact-form-wrap">
+            <p id="form-response" class="form-response" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+
+            <form id="contact-form" class="contact-form" novalidate>
+                <div class="field-group">
+                    <label for="visitor-name">Enter your Name</label>
+                    <input id="visitor-name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+                    <span class="field-error" id="name-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="visitor-email">E-mail address*</label>
+                    <input id="visitor-email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                    <span class="field-error" id="email-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="message-subject">Message Subject</label>
+                    <input id="message-subject" name="subject" type="text">
+                </div>
+
+                <div class="field-group">
+                    <label for="visitor-message">Enter your Message*</label>
+                    <textarea id="visitor-message" name="message" rows="7" required aria-describedby="message-error"></textarea>
+                    <span class="field-error" id="message-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field-group copy-field">
+                    <input id="email-copy" name="email-copy" type="checkbox">
+                    <label for="email-copy">E-mail a copy of this message to your own address.</label>
+                </div>
+
+                <div class="spam-trap" aria-hidden="true">
+                    <label for="botcheck">Leave this field empty</label>
+                    <input id="botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off">
+                </div>
+
+                <button class="send-button" type="submit">Send</button>
+            </form>
+        </div>
 
     </div>
+
+    <nav class="site-nav" aria-label="Bottom navigation">
+        <a href="index.html">Home</a>
+        <a href="experience.html">Personal Experience</a>
+        <a href="contacts.html" aria-current="page">Contacts</a>
+        <a href="hobbies.html">Hobbies</a>
+    </nav>
 
     <footer>
         &copy; 2026 Moses Madiba. All Rights Reserved.
